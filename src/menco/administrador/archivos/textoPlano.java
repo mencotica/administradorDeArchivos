@@ -1,10 +1,12 @@
-package archivos;
+package menco.administrador.archivos;
 
-import util.RutaUtil;
+import menco.administrador.util.RutaUtil;
 
 import java.io.File;
 
 public class textoPlano {
+
+    private RutaUtil rutaUtil;
 
     public void crearHoja(String texto, String carpeta) {
         File comprobarCarpeta = new File(RutaUtil.getRutaBibliotecaFile() + File.separator + carpeta);

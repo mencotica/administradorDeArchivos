@@ -1,4 +1,4 @@
-package util;
+package menco.administrador.util;
 
 import java.util.Scanner;
 
@@ -16,6 +16,13 @@ public class ScannerUtil {
         scanner.nextLine();
         return dato;
     }
+
+    public static int captarEntero () {
+        int dato = scanner.nextInt();
+        scanner.nextLine();
+        return dato;
+    }
+
 
     public static double captarDecimal (String mensaje) {
         System.out.println(mensaje + ": ");

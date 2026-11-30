@@ -1,9 +1,10 @@
-package folders;
+package menco.administrador.folders;
 
-import util.RutaUtil;
+import menco.administrador.util.RutaUtil;
+import menco.administrador.util.ScannerUtil;
 
 import java.io.File;
-import java.util.Scanner;
+
 
 public class Folders {
     public void createFile (String nameFile) {
@@ -31,18 +32,32 @@ public class Folders {
         }
     }
 
-    public File listarCarpetas (int folder) {
+    public File listarCarpetas () {
+
+
+
+        listarCarpetasPrint();
         String nameFolder = null;
         File directory = new File (RutaUtil.getRutaBibliotecaFile().toURI());
 
         File [] folders = directory.listFiles(File::isDirectory);
         boolean condicion = false;
+
+
+        if (folders.length == 0){
+            System.out.println("todavia no has creado carpetas de trabajo");
+            System.exit(0);
+            File routerFileFlaw = RutaUtil.getRutaBibliotecaFile();
+            return routerFileFlaw;
+        }
+
         try {
-            var sc = new Scanner(System.in);
+
             while (!condicion) {
+
+                var folder = ScannerUtil.captarEntero("selecciona la capeta");
                 if (folder >= folders.length || folder < 0) {
                     System.out.println("opcion no valida, vuelve a intentar");
-                    folder = sc.nextInt();
                     continue;
                 }
                 nameFolder = folders[folder].getName();

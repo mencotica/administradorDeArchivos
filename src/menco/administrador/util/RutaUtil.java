@@ -37,4 +37,8 @@ public class RutaUtil {
     public static File getRutaBibliotecaFile () {
         return rutaBibliotecaFile;
     }
+
+    public static String getRutaDondeEstoy() {
+        return rutaDondeEstoy;
+    }
 }

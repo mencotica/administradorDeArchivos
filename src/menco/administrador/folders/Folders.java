@@ -45,9 +45,8 @@ public class Folders {
 
 
         if (folders.length == 0){
-            System.out.println("todavia no has creado carpetas de trabajo");
-            System.exit(0);
-            File routerFileFlaw = RutaUtil.getRutaBibliotecaFile();
+            System.out.println("todavia no has creado carpetas de trabajo \n crea una para usar esta opcion");
+            File routerFileFlaw = null;
             return routerFileFlaw;
         }
 

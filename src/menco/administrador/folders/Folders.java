@@ -4,6 +4,7 @@ import menco.administrador.util.RutaUtil;
 import menco.administrador.util.ScannerUtil;
 
 import java.io.File;
+import java.nio.file.Files;
 
 
 public class Folders {
@@ -22,9 +23,9 @@ public class Folders {
     }
 
     public void listarCarpetasPrint () {
-        File directory = new File (RutaUtil.getRutaBibliotecaFile().toURI());
+        File carpetas = new File (RutaUtil.getRutaBibliotecaFile().toURI());
 
-        File [] folders = directory.listFiles(File::isDirectory);
+        File [] folders = carpetas.listFiles(File::isDirectory);
         int index = 0;
         for (File f: folders){
             System.out.println(index + ") " + f.getName());
@@ -69,5 +70,10 @@ public class Folders {
         File routerFile = new File(RutaUtil.getRutaBibliotecaFile() + File.separator + nameFolder);
         return routerFile;
     }
+
+    // pediente a continuar en produccion
+//    public void printArchivos (){
+//        Files archivos = new File();
+//    }
 
 }

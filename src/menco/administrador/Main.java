@@ -1,6 +1,6 @@
 package menco.administrador;
 
-import menco.administrador.archivos.TextoPlano;
+import menco.administrador.archivos.textosplanos.TextoPlano;
 import menco.administrador.folders.Folders;
 import menco.administrador.util.RutaUtil;
 import menco.administrador.util.ScannerUtil;
@@ -9,9 +9,11 @@ import java.io.File;
 
 public class Main {
 
+    public static final String NOMBRE_APP = "ARCHIVOS MCA ADMINISTRADOR";
+    public static final String VERSION = "v1.0.1";
     public static void main(String[] args) {
         // ruta de los archivos
-        File rutaArchivos = RutaUtil.rutaArchivos();
+        File rutaArchivos;
 
         // instancias de los programas
         Folders folders = new Folders();
@@ -20,7 +22,8 @@ public class Main {
         // constantes de funcionamiento del programa.
         final int CREAR_CARPETA = 1;
         final int ESCOGER_CARPETA = 2;
-        final int SALIR = 3;
+        final int EDITA_ARCHIVOS = 3;
+        final int SALIR = 4;
 
         // constatntes de administracion de archivos.
         final int CREAR_TEXTO_PLANO = 1;
@@ -28,11 +31,17 @@ public class Main {
 
         // utilidades
 
+
+        // Bienvenida
+        System.out.println("BIENVENID@ A: " + NOMBRE_APP + "\nVERSION: " +VERSION);
+
         while (true) {
             System.out.println("""
-                    1) crear carpeta de notas
-                    2) elige donde guardar tus documentos
-                    3) salir del programa""");
+                    1) crear carpeta de notas.
+                    2) elige donde guardar tus documentos.
+                    3) edita tus archivos. 
+                    4) salir del programa.
+                    """);
             var opcion = ScannerUtil.captarEntero("seleciona una opcion");
             switch (opcion) {
 
@@ -55,10 +64,15 @@ public class Main {
                                         2) salir de la creacion de los archivos""");
                                 switch (ScannerUtil.captarEntero("seleciona una opcion")) {
 
-                                    case CREAR_TEXTO_PLANO ->
-                                            textoPlano.crearHoja(ScannerUtil.captarTexto("dale un nombre a tu archivo"), rutaArchivos);
+                                    case CREAR_TEXTO_PLANO -> {
+                                        String nombreArchivo = ScannerUtil.captarTexto("dale un nombre a tu archivo");
+                                        textoPlano.crearHoja(nombreArchivo, rutaArchivos);
+                                    }
 
-                                    case SALIR_DE_ARCHIVOS -> segundaFase = false;
+                                    case SALIR_DE_ARCHIVOS ->{
+                                        rutaArchivos = RutaUtil.rutaArchivos();
+                                        segundaFase = false;
+                                    }
 
                                     default -> System.out.println("opcion no valida");
                                 }
@@ -69,6 +83,8 @@ public class Main {
                         }
                     }
                 }
+
+
 
                 case SALIR -> System.exit(0);
 
